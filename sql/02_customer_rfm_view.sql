@@ -1,11 +1,13 @@
 -- 02. Customer-level RFM + observation period + segment, stored as a VIEW for reuse.
 -- NTILE(5) splits tied values across buckets, so a tie-breaker (customer_id) is added
 -- to make the result reproducible between runs.
+-- TIMESTAMPDIFF(DAY, last purchase timestamp, snapshot timestamp) matches pandas
+-- (snapshot_date - last_purchase).days; DATEDIFF would discard time-of-day.
 CREATE OR REPLACE VIEW customer_rfm AS
 WITH base AS (
     SELECT `Customer ID` AS customer_id,
-           DATEDIFF((SELECT MAX(InvoiceDate) FROM online_retail_clean) + INTERVAL 1 DAY,
-                    MAX(InvoiceDate))                                               AS Recency,
+           TIMESTAMPDIFF(DAY, MAX(InvoiceDate),
+                         (SELECT MAX(InvoiceDate) FROM online_retail_clean) + INTERVAL 1 DAY)                                               AS Recency,
            COUNT(DISTINCT Invoice)                                                  AS Frequency,
            SUM(Quantity * Price)                                                    AS Monetary,
            GREATEST(DATEDIFF(MAX(InvoiceDate), MIN(InvoiceDate)) / 30, 1)           AS ObservationMonths
