@@ -32,8 +32,9 @@ Python (pandas, numpy, matplotlib, seaborn, squarify) · MySQL 8.0 (윈도우 �
 │   ├── 01_clean_data.py           # 두 시트 병합, 데이터 정제
 │   ├── 02_cohort_analysis.py      # 코호트 리텐션 + 히트맵 + 달력 월 분석
 │   ├── 03_rfm_segmentation.py     # RFM 점수화, 8개 세그먼트, 시각화
-│   ├── 04_ltv.py                  # 12개월 LTV, 이진/감쇠 보정, 시각화\n│   ├── 06_ltv_backtest.py         # 과거 학습 / 이후 12개월 실매출 비교
-│   └── 05_load_to_mysql.py        # 정제 데이터를 MySQL에 적재
+│   ├── 04_ltv.py                  # 12개월 LTV, 이진/감쇠 보정, 시각화
+│   ├── 05_load_to_mysql.py        # 정제 데이터를 MySQL에 적재
+│   └── 06_ltv_backtest.py         # 과거 학습 / 이후 12개월 실매출 비교
 ├── sql/
 │   ├── 01_cohort_retention.sql
 │   ├── 02_customer_rfm_view.sql
