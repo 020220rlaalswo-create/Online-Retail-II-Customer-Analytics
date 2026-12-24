@@ -85,4 +85,5 @@ for name in ("baseline_12m", "binary_12m", "decay_12m", "tenure_decay_12m"):
 features.reset_index().to_csv(OUT / "ltv_backtest_customers.csv", index=False)
 pd.DataFrame(metrics).to_csv(OUT / "ltv_backtest_metrics.csv", index=False)
 print(pd.DataFrame(metrics).round(3).to_string(index=False))
-print("\nCaveats: gross positive sales only; no refunds, acquisition costs, or future new customers.")\nprint("The tenure-decay variant is experimental: evaluate its metrics before claiming improvement.")
+print("\nCaveats: gross positive sales only; no refunds, acquisition costs, or future new customers.")
+print("The tenure-decay variant is experimental: evaluate its metrics before claiming improvement.")
